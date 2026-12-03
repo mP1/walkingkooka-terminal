@@ -27,14 +27,14 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
     ComparableTesting2<TerminalId>,
     HasNotFoundTextTesting,
     HasUrlFragmentTesting,
-    JsonNodeMarshallerTesting<TerminalId>,
+    JsonNodeMarshallerTesting2<TerminalId>,
     ParseStringTesting<TerminalId>,
     TreePrintableTesting,
     ToStringTesting,
@@ -126,7 +126,7 @@ public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
         return TerminalId.with(VALUE);
     }
 
-    // JsonNodeMarshallerTesting....................................................................................
+    // JsonNodeMarshallerTesting2...................................................................................
 
     @Test
     public void testUnmarshallInvalidStringFails() {
