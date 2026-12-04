@@ -152,15 +152,15 @@ public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
     }
 
     @Test
-    public void testMarshallJsonNodeUnmarshallRoundtrip() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallJsonNodeUnmarshall() {
+        this.marshallUnmarshallTwiceAndCheck(
             TerminalId.with(VALUE)
         );
     }
 
     @Test
-    public void testMarshallJsonNodeUnmarshallRoundtrip2() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallJsonNodeUnmarshall2() {
+        this.marshallUnmarshallTwiceAndCheck(
             TerminalId.with(0xabcd)
         );
     }
