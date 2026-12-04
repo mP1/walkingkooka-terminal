@@ -172,6 +172,11 @@ public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
     }
 
     @Override
+    public Class<TerminalId> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public TerminalId unmarshall(final JsonNode node,
                                  final JsonNodeUnmarshallContext context) {
         return TerminalId.unmarshall(node, context);
