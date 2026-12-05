@@ -27,14 +27,20 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
     ComparableTesting2<TerminalId>,
     HasNotFoundTextTesting,
     HasUrlFragmentTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<TerminalId, JsonNodeMarshallContext>, TerminalId, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<TerminalId>,
     JsonNodeMarshallerUnmarshallerTesting<TerminalId, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<TerminalId>,
     TreePrintableTesting,
@@ -164,6 +170,12 @@ public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
         this.marshallUnmarshallTwiceAndCheck(
             TerminalId.with(0xabcd)
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<TerminalId, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final TerminalId terminalId,
+                final JsonNodeMarshallContext context) -> context.marshall(terminalId);
     }
 
     @Override
