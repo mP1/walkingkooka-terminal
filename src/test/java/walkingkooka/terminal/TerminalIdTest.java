@@ -33,6 +33,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
@@ -40,7 +41,7 @@ public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
     HasNotFoundTextTesting,
     HasUrlFragmentTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<TerminalId, JsonNodeMarshallContext>, TerminalId, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<TerminalId>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<TerminalId, JsonNodeUnmarshallContext>, TerminalId, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<TerminalId, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<TerminalId>,
     TreePrintableTesting,
@@ -179,6 +180,11 @@ public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
     }
 
     @Override
+    public JsonNodeUnmarshaller<TerminalId, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return TerminalId::unmarshall;
+    }
+
+    @Override
     public TerminalId createJsonNodeMarshallingValue() {
         return this.createObject();
     }
@@ -186,12 +192,6 @@ public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
     @Override
     public Class<TerminalId> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public TerminalId unmarshall(final JsonNode node,
-                                 final JsonNodeUnmarshallContext context) {
-        return TerminalId.unmarshall(node, context);
     }
 
     @Override

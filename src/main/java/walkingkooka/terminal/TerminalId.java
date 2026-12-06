@@ -31,6 +31,8 @@ import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.Objects;
+
 /**
  * Identifies a single spreadsheet.
  */
@@ -104,9 +106,14 @@ public final class TerminalId implements Comparable<TerminalId>,
 
     // JsonNodeContext..................................................................................................
 
-    static TerminalId unmarshall(final JsonNode node,
+    static TerminalId unmarshall(final JsonNode jsonNode,
                                  final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {
