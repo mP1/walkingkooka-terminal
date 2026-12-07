@@ -174,7 +174,7 @@ public final class TerminalIdTest implements PublicClassTesting<TerminalId>,
     }
 
     @Override
-    public JsonNodeMarshaller<TerminalId, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<TerminalId, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final TerminalId terminalId,
                 final JsonNodeMarshallContext context) -> context.marshall(terminalId);
     }
