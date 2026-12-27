@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public interface HasTerminalOutputTextTesting2<H extends HasTerminalOutputText> extends HasTerminalOutputTextTesting {
 
     @Test
-    default void testTerminalOutputTextWithNullTextContextFails() {
+    default void testTerminalOutputTextWithNullTerminalContextFails() {
         assertThrows(
             NullPointerException.class,
             () -> this.createHasTerminalOutputText()
