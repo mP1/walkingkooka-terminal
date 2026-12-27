@@ -25,6 +25,7 @@ import walkingkooka.io.FakeTextReader;
 import walkingkooka.io.TextReader;
 import walkingkooka.terminal.HasTerminalErrorText;
 import walkingkooka.terminal.HasTerminalOutputText;
+import walkingkooka.terminal.TerminalContext;
 import walkingkooka.terminal.expression.FakeTerminalExpressionEvaluationContext;
 import walkingkooka.terminal.expression.TerminalExpressionEvaluationContext;
 import walkingkooka.text.HasMultiLineText;
@@ -534,7 +535,7 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
                 this.open = false; // need to also kill shell
                 return new HasTerminalOutputText() {
                     @Override
-                    public String terminalOutputText(final TextContext context) {
+                    public String terminalOutputText(final TerminalContext context) {
                         return "World";
                     }
                 };
@@ -611,7 +612,7 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
                 this.open = false; // need to also kill shell
                 return new HasTerminalOutputText() {
                     @Override
-                    public String terminalOutputText(final TextContext context) {
+                    public String terminalOutputText(final TerminalContext context) {
                         return "World" + context.lineEnding();
                     }
                 };

@@ -17,7 +17,6 @@
 
 package walkingkooka.terminal;
 
-import walkingkooka.text.TextContext;
 import walkingkooka.text.TextContextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 
@@ -25,7 +24,7 @@ public interface HasTerminalOutputTextTesting extends TextContextTesting,
     TreePrintableTesting {
 
     default void terminalOutputTextAndCheck(final HasTerminalOutputText has,
-                                            final TextContext context,
+                                            final TerminalContext context,
                                             final String expected) {
         final String actual = has.terminalOutputText(context);
 
