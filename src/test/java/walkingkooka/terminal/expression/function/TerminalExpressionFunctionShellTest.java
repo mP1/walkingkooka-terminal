@@ -694,7 +694,7 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
                 this.open = false; // need to also kill shell
                 return new HasTerminalErrorText() {
                     @Override
-                    public String terminalErrorText(final TextContext context) {
+                    public String terminalErrorText(final TerminalContext context) {
                         return "World" + context.lineEnding();
                     }
                 };
@@ -776,7 +776,7 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
                 this.open = false; // need to also kill shell
                 return new HasTerminalErrorText() {
                     @Override
-                    public String terminalErrorText(final TextContext context) {
+                    public String terminalErrorText(final TerminalContext context) {
                         return "World" + context.lineEnding();
                     }
                 };

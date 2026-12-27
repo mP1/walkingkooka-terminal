@@ -17,12 +17,10 @@
 
 package walkingkooka.terminal;
 
-import walkingkooka.text.TextContext;
-
 /**
  * Supports value providing an alternate text which can be printed by a terminal after {@link TerminalContext#evaluate(String)}.
  */
 public interface HasTerminalErrorText {
 
-    String terminalErrorText(final TextContext context);
+    String terminalErrorText(final TerminalContext context);
 }

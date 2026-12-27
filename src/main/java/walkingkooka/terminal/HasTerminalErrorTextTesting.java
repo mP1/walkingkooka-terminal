@@ -17,13 +17,12 @@
 
 package walkingkooka.terminal;
 
-import walkingkooka.text.TextContext;
 import walkingkooka.text.printer.TreePrintableTesting;
 
 public interface HasTerminalErrorTextTesting extends TreePrintableTesting {
 
     default void terminalErrorTextAndCheck(final HasTerminalErrorText has,
-                                           final TextContext context,
+                                           final TerminalContext context,
                                            final String expected) {
         final String actual = has.terminalErrorText(context);
 

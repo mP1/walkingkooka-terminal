@@ -18,14 +18,13 @@
 package walkingkooka.terminal;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.text.TextContext;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public interface HasTerminalErrorTextTesting2<H extends HasTerminalErrorText> extends HasTerminalErrorTextTesting {
 
     @Test
-    default void testTerminalErrorTextWithNullTextContextFails() {
+    default void testTerminalErrorTextWithNullTerminalContextFails() {
         assertThrows(
             NullPointerException.class,
             () -> this.createHasTerminalErrorText()
@@ -33,7 +32,7 @@ public interface HasTerminalErrorTextTesting2<H extends HasTerminalErrorText> ex
         );
     }
 
-    default void terminalErrorTextAndCheck(final TextContext context,
+    default void terminalErrorTextAndCheck(final TerminalContext context,
                                            final String expected) {
         final H has = this.createHasTerminalErrorText();
 
