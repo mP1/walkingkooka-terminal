@@ -888,6 +888,101 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
     }
 
     @Test
+    public void testApplyConvertString() {
+        final int timeout = 1234;
+
+        final Iterator<String> inputLines = Lists.of(
+            "hello"
+        ).iterator();
+
+        final StringBuilder printed = new StringBuilder();
+
+        final String evaluatedValue = "EvaluatedValue123";
+        final String convertedEvaluatedValue = "ConvertedEvaluatedValue456";
+
+        final TerminalExpressionEvaluationContext context = new FakeTerminalExpressionEvaluationContext() {
+
+            @Override
+            public boolean isTerminalOpen() {
+                return this.open;
+            }
+
+            private boolean open = true;
+
+            @Override
+            public TextReader input() {
+                return new FakeTextReader() {
+
+                    @Override
+                    public Optional<String> readLine(final long timeout) {
+                        return Optional.ofNullable(
+                            inputLines.hasNext() ?
+                                inputLines.next() :
+                                null
+                        );
+                    }
+                };
+            }
+
+            @Override
+            public Printer output() {
+                return this.output;
+            }
+
+            private final Printer output = Printers.stringBuilder(
+                printed,
+                LineEnding.NL
+            );
+
+            @Override
+            public Printer error() {
+                return Printers.sink(LineEnding.NL);
+            }
+
+            @Override
+            public LineEnding lineEnding() {
+                return LineEnding.TERMINAL;
+            }
+
+            @Override
+            public Object evaluate(final String expression) {
+                Objects.requireNonNull(expression, "expression");
+
+                this.open = false; // need to also kill shell
+                return evaluatedValue;
+            }
+
+            @Override
+            public boolean canConvert(final Object value,
+                                      final Class<?> type) {
+                return evaluatedValue.equals(value) && String.class == type;
+            }
+
+            @Override
+            public <T> Either<T, String> convert(final Object value,
+                                                 final Class<T> target) {
+                return this.successfulConversion(
+                    convertedEvaluatedValue,
+                    target
+                );
+            }
+        };
+
+        this.applyAndCheck(
+            TerminalExpressionFunctionShell.instance(),
+            Lists.of(timeout),
+            context,
+            TerminalExpressionFunctionShell.OK_EXIT_CODE
+        );
+
+        this.checkEquals(
+            convertedEvaluatedValue + "\n",
+            printed.toString(),
+            "output"
+        );
+    }
+
+    @Test
     public void testApplyFunctionThrowsPrintsStackTrace() {
         final int timeout = 1234;
 
