@@ -97,6 +97,12 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
             );
 
             @Override
+            public boolean canConvert(final Object value,
+                                      final Class<?> type) {
+                return false;
+            }
+
+            @Override
             public <T> Either<T, String> convert(final Object value,
                                                  final Class<T> target) {
                 return this.failConversion(
@@ -263,6 +269,12 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
             }
 
             @Override
+            public boolean canConvert(final Object value,
+                                      final Class<?> type) {
+                return type.isInstance(value);
+            }
+
+            @Override
             public <T> Either<T, String> convert(final Object value,
                                                  final Class<T> target) {
                 return this.successfulConversion(
@@ -349,6 +361,12 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
             @Override
             public Printer error() {
                 return Printers.sink(LineEnding.NL);
+            }
+
+            @Override
+            public boolean canConvert(final Object value,
+                                      final Class<?> type) {
+                return type.isInstance(value);
             }
 
             @Override
@@ -439,6 +457,12 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
             @Override
             public Printer error() {
                 return Printers.sink(LineEnding.NL);
+            }
+
+            @Override
+            public boolean canConvert(final Object value,
+                                      final Class<?> type) {
+                return type.isInstance(value);
             }
 
             @Override
@@ -963,6 +987,101 @@ public final class TerminalExpressionFunctionShellTest implements ExpressionFunc
                                                  final Class<T> target) {
                 return this.successfulConversion(
                     convertedEvaluatedValue,
+                    target
+                );
+            }
+        };
+
+        this.applyAndCheck(
+            TerminalExpressionFunctionShell.instance(),
+            Lists.of(timeout),
+            context,
+            TerminalExpressionFunctionShell.OK_EXIT_CODE
+        );
+
+        this.checkEquals(
+            convertedEvaluatedValue + "\n",
+            printed.toString(),
+            "output"
+        );
+    }
+
+    @Test
+    public void testApplyConvertMultiLineText() {
+        final int timeout = 1234;
+
+        final Iterator<String> inputLines = Lists.of(
+            "hello"
+        ).iterator();
+
+        final StringBuilder printed = new StringBuilder();
+
+        final String evaluatedValue = "EvaluatedValue123";
+        final String convertedEvaluatedValue = "ConvertedEvaluatedValue456";
+
+        final TerminalExpressionEvaluationContext context = new FakeTerminalExpressionEvaluationContext() {
+
+            @Override
+            public boolean isTerminalOpen() {
+                return this.open;
+            }
+
+            private boolean open = true;
+
+            @Override
+            public TextReader input() {
+                return new FakeTextReader() {
+
+                    @Override
+                    public Optional<String> readLine(final long timeout) {
+                        return Optional.ofNullable(
+                            inputLines.hasNext() ?
+                                inputLines.next() :
+                                null
+                        );
+                    }
+                };
+            }
+
+            @Override
+            public Printer output() {
+                return this.output;
+            }
+
+            private final Printer output = Printers.stringBuilder(
+                printed,
+                LineEnding.NL
+            );
+
+            @Override
+            public Printer error() {
+                return Printers.sink(LineEnding.NL);
+            }
+
+            @Override
+            public LineEnding lineEnding() {
+                return LineEnding.TERMINAL;
+            }
+
+            @Override
+            public Object evaluate(final String expression) {
+                Objects.requireNonNull(expression, "expression");
+
+                this.open = false; // need to also kill shell
+                return evaluatedValue;
+            }
+
+            @Override
+            public boolean canConvert(final Object value,
+                                      final Class<?> type) {
+                return evaluatedValue.equals(value) && MultiLineText.class == type;
+            }
+
+            @Override
+            public <T> Either<T, String> convert(final Object value,
+                                                 final Class<T> target) {
+                return this.successfulConversion(
+                    MultiLineText.EMPTY.setText(convertedEvaluatedValue),
                     target
                 );
             }

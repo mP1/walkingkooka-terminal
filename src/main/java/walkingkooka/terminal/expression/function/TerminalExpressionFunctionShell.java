@@ -24,6 +24,7 @@ import walkingkooka.terminal.HasTerminalOutputText;
 import walkingkooka.terminal.expression.TerminalExpressionEvaluationContext;
 import walkingkooka.text.HasMultiLineText;
 import walkingkooka.text.LineEnding;
+import walkingkooka.text.MultiLineText;
 import walkingkooka.text.printer.Printer;
 import walkingkooka.tree.expression.ExpressionPurityContext;
 import walkingkooka.tree.expression.function.ExpressionFunctionParameter;
@@ -150,10 +151,17 @@ final class TerminalExpressionFunctionShell<C extends TerminalExpressionEvaluati
                                     outputString = multiLineText.multiLineText(context)
                                         .text();
                                 } else {
-                                    outputString = context.convertOrFail(
-                                        value,
-                                        String.class
-                                    );
+                                    if (context.canConvert(value, MultiLineText.class)) {
+                                        outputString = context.convertOrFail(
+                                            value,
+                                            MultiLineText.class
+                                        ).text();
+                                    } else {
+                                        outputString = context.convertOrFail(
+                                            value,
+                                            String.class
+                                        );
+                                    }
                                 }
 
                                 errorString = null;
